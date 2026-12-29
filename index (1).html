@@ -1,0 +1,66 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Как за одну минуту по дате рождения определить, есть ли у тебя способности к эзотерике?</title>
+<style>
+body{background:#f6f3ed;color:#302941;font:16px/1.5 system-ui;margin:5% auto;padding:0 16px;max-width:510px}h1{font:clamp(26px,7vw,36px)/1.13 Georgia;text-wrap:balance;margin:12px 0 24px}input,button{font:inherit;border:1px solid #ccc2d7;background:white;padding:10px;border-radius:10px;color:inherit}button{cursor:pointer}article{background:#423458;color:white;padding:12px 20px 20px;border-radius:20px;margin:10px 0 14px}article header{display:flex;justify-content:space-between;align-items:center}article h2{margin:0}article strong{font-size:52px}article p{margin:8px 0 0;padding-top:12px;border-top:1px solid #ffffff36}strong{font:76px Georgia;color:#ffddac}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}section{background:white;border-radius:18px;padding:20px}h2{font:23px Georgia;margin:0 0 14px}div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #eee9e2;padding:7px 0}b{text-align:right;font-weight:600}small{color:#73657e}article b{color:#ffddac}
+aside .reflection{border-left:3px solid #bba8cc;padding:2px 0 2px 14px;margin:18px 0;color:#563f68;font-weight:500}summary{cursor:pointer;font-weight:600;padding:10px 0}details{border-top:1px solid #d5c9e2}mark{background:#ffdfaa;padding:2px 6px;border-radius:6px}textarea{width:98%;font:inherit;border:1px solid #ccc;border-radius:8px}output{display:block}button{margin:4px 0}#copy{background:#423458;color:white;padding:11px 20px}textarea{box-sizing:border-box;width:100%;padding:14px;color:inherit;background:#fcfaf7;resize:vertical;margin-bottom:8px}#result>section{margin-bottom:14px}#status{display:block}button:hover{border-color:#423458}aside h3{font-size:17px;margin:18px 0 5px;border-top:1px solid #d5c9e2;padding-top:14px}aside p{margin:0}footer{margin-top:20px;background:#423458;color:white;border-radius:14px;padding:16px}footer b{color:#ffddac}aside p{margin:12px 0}summary{display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.35;padding:14px 0;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"⌄";font:22px system-ui}details[open] summary:after{content:"⌃"}details p{margin:0 0 16px}details[open] summary{color:#714078}.program{border-bottom:1px solid #d5c9e2}.program h3{margin:0 0 6px;padding:0;border:none}.program p{margin:0 0 18px}aside footer{margin-top:14px}footer{text-align:center}footer strong{font:28px Georgia;white-space:nowrap}footer>b,footer>a{display:block;margin-top:10px;text-align:center;text-wrap:balance}footer a{display:block;background:#ffddac;color:#302941;padding:12px;text-decoration:none;border-radius:10px;font-weight:bold}footer p{font-size:14px;margin-bottom:0}footer a.chat{background:transparent;color:#fff;text-decoration:underline;text-underline-offset:4px;padding:10px 0 4px;font-size:15px;line-height:1.55}footer a.chat:hover{color:#ffddac}footer a.pay:hover{background:#ffebcf}footer a:focus-visible{outline:2px solid white;outline-offset:3px}article .definition{display:block;color:#ffddac;font-size:15px;margin:4px 0 12px}.free-chat{display:block;text-align:center;background:#423458;color:white;border-radius:12px;padding:14px;font-weight:600;text-wrap:balance;text-decoration:none}.free-chat:hover{background:#5b4777}</style>
+<small>Хронально-векторная диагностика</small><h1>Как за одну минуту по дате рождения определить, есть ли у тебя способности к эзотерике?</h1>
+<label for="dob">Дата рождения</label>
+<div style="border:0"><input type=date id=dob min=1800-01-01 style="flex:1;min-width:0"><button onclick="dob.value='';render();dob.focus()">Очистить</button></div>
+<main id=result style="display:block" aria-live=polite></main>
+<script>
+const sum=s=>[...String(s)].reduce((a,c)=>a+Number(c),0),root=n=>n>9?root(sum(n)):n
+function calc(date){
+const [y,m,d]=date.split('-'),digits=d+m+y,t=root(sum(digits)),p=String(Number(d+m)*y),a=root(sum(d+m)),b=+p[0],c=root(b+Number(p.at(-1))),e=root(c+a)
+return {t,tasks:[a,b,c,e].map(n=>n+'/'+root(n+t))}
+}
+const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')
+dob.max=today
+const labels=['Род','Прошлое','Настоящее','Родители']
+const profiles={
+1:'Порой вам хватает пары слов, чтобы понять, как решить задачу. Пока другие ещё обсуждают варианты, вы уже видите, какую идею стоит попробовать первой.',
+2:'Вы тонко чувствуете, что происходит между людьми. Порой по одной паузе или взгляду вы замечаете, что за словами «всё хорошо» скрывается обида.',
+3:'Вам нравится разбираться, почему одна и та же ситуация повторяется. Когда вы сопоставляете несколько таких случаев, у вас часто рождается неожиданная идея, как поступить иначе.',
+4:'Вам легче понять, что вы чувствуете, когда вы говорите вслух. Бывает, начинаете записывать голосовое сообщение с вопросом и к концу уже сами на него отвечаете.',
+5:'Вы замечаете, какой мелочи не хватает, чтобы знакомый способ сработал именно для вас. Например, меняете несколько слов в готовой медитации и вдруг понимаете, что теперь вам легче сосредоточиться.',
+6:'Вы улавливаете перемены в настроении близких ещё до того, как они расскажут, что случилось. Иногда вы сомневаетесь в своей догадке, а потом ловите себя на мысли, что с самого начала всё чувствовали верно.',
+7:'Бывает, вы сразу чувствуете, как поступить, а потом начинаете сомневаться? Часто вам достаточно попробовать, чтобы понять, подходит ли вам то, что вы выбрали.',
+8:'Когда у кого-то опускаются руки, вы умеете вернуть человеку веру в себя. Вы замечаете, что у него уже получилось, и подсказываете, какой шаг он может сделать дальше.',
+9:'Вы умеете собрать воедино подробности, которыми человек делился в разное время. Иногда вам хватает одной новой детали, чтобы понять, что объединяет все его истории.'
+}
+function render(){
+if(!dob.value||!dob.validity.valid){
+ result.textContent=dob.validity.valid?'':'Введите корректную дату с 01.01.1800 по сегодняшний день.'
+ return
+}
+const {tasks,t}=calc(dob.value)
+const hit=x=>/^[4789]\//.test(x)
+const found=tasks.filter(hit)
+const count=found.length
+const verdict=count===1?'1 показатель эзотерического канала':count+' показателя эзотерических каналов'
+const rows=tasks.map((x,i)=>'<div>'+labels[i]+'<b>'+(hit(x)?'<mark>✓ '+x+'</mark>':x)+'</b></div>').join('')
+const message=(count
+? 'В ваших задачах '+verdict+' 🤍'
+: 'В ваших задачах нет прямых показателей эзотерических каналов 🤍\n\nВ этой методике допускают, что способности могут передаваться из поколения в поколение. Если они проявлялись у вашей мамы, бабушки, прабабушки или прадедушки, возможно, они есть и у вас. Этот расчёт не учитывает такую возможность.')
+const paymentUrl='https://payform.ru/u3diGkx/'
+const chatUrl='https://t.me/+4rsyMKqWf4Q4ODI6'
+const cta='ХОЧУ РАСКРЫТЬ СВОИ СПОСОБНОСТИ'
+const invite=count?`<aside aria-label="Как развивать интуицию">
+<p>Если хотите лучше понять, как у вас проявляется интуиция, приглашаю на марафон «Мои способности».</p>
+<p>За пять дней вы разберёте свои результаты, узнаете, кто ваши духовные хранители, и попробуете практики для развития интуиции, раскрытия третьего глаза и подключения к потоку.</p>
+<details class="program"><summary>Что вас ждёт на марафоне?</summary>
+<h3>День 1. Кто я на самом деле?</h3><p>Узнаете свою типологию по дате рождения, в чём ваша сила и уникальность и какие качества заложены в вас от природы.</p>
+<h3>День 2. Какие у меня эзотерические способности?</h3><p>Получите свои персональные коды, узнаете, какие каналы у вас есть, какими дарами вы наделены и в каком направлении эзотерики вам стоит развиваться.</p>
+<h3>День 3. Кто мои духовные хранители?</h3><p>Узнаете, кто вас оберегает, от чего защищает и как помогает на протяжении жизни.</p>
+<h3>День 4. Пробуждение третьего глаза</h3><p>Узнаете о роли шишковидной железы в эзотерике и пройдёте медитативную практику «Активация третьего глаза».</p>
+<h3>День 5. Раскрытие ваших способностей</h3><p>Получите упражнения для развития интуиции, ясновидения и сверхчувствительности, а также практику открытия потока.</p>
+</details>
+<footer>Всего <strong>490 ₽</strong> за 5 дней
+<a class="pay" href="${paymentUrl}" target="_blank" rel="noopener noreferrer" aria-label="Хочу раскрыть свои способности. Перейти к оплате 490 рублей">${cta}</a>
+</footer></aside>`:`<aside aria-label="Бесплатный чат в Telegram">
+<p class="reflection">Приглашаю вас на бесплатное обучение <b>«Познай себя»</b> в Телеграме 🤍</p>
+<p>В трёх уроках разберём, как распознать свои способности, что мешает слышать интуицию и с чего начать развивать ясновидение.</p>
+<a class="free-chat" href="${chatUrl}" target="_blank" rel="noopener noreferrer">Вступить в бесплатный чат в Telegram</a>
+</aside>`
+result.innerHTML=`<article><header><h2>Ваша типология</h2><strong>${t}</strong></header><span class="definition">Типология — это описание ваших черт характера и талантов по дате рождения.</span><p>${profiles[t]}</p></article>`+'<section><h2>Задачи</h2>'+rows+'</section><section style="margin-top:14px"><h2>Ваши результаты</h2><p style="white-space:pre-wrap;margin:0">'+message+'</p>'+invite+'</section>'
+}
+dob.oninput=render;render()
+</script></html>
